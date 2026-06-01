@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot</title>
+</head>
+<body>
+    <h2>My Chatbot 🤖</h2>
+    <input type="text" id="userInput" placeholder="Ask me something..." />
+    <button onclick="sendMessage()">Send</button>
+    <div id="chatLog"></div>
+
+    <script>
+        async function sendMessage() {
+            const userInput = document.getElementById("userInput").value;
+            document.getElementById("chatLog").innerHTML += `<p><b>You:</b> ${userInput}</p>`;
+
+            const response = await fetch("/api/chat/ask", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userInput })
+            });
+
+            const data = await response.json();
+            const reply = data.choices[0].message.content;
+
+            document.getElementById("chatLog").innerHTML += `<p><b>Bot:</b> ${reply}</p>`;
+        }
+    </script>
+</body>
+</html>
